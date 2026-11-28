@@ -13,19 +13,19 @@ jobs:
       security-events: write
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6.4.1
         with:
           cache-encryption-key: ${{ secrets.GradleEncryptionKey }}
       - name: Build with Gradle
         run: ./gradlew detekt build
 
       - name: Upload SARIF to Github using the upload-sarif action
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@v4.39.4
         if: always()
         with:
           sarif_file: build/reports/detekt/detekt.sarif
